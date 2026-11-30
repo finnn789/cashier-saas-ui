@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "KedaiMbo: Launch Chrome (Auto-start Server)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "pnpm: start",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "/@fs/*": "*",
+        "src/*": "${workspaceFolder}/src/*"
+      }
+    },
+    {
+      "name": "KedaiMbo: Launch Chrome (Existing Server)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "/@fs/*": "*",
+        "src/*": "${workspaceFolder}/src/*"
+      }
+    },
+    {
+      "name": "KedaiMbo: Launch Edge (Auto-start Server)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "pnpm: start",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "/@fs/*": "*",
+        "src/*": "${workspaceFolder}/src/*"
+      }
+    },
+    {
+      "name": "KedaiMbo: Launch Edge (Existing Server)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "/@fs/*": "*",
+        "src/*": "${workspaceFolder}/src/*"
+      }
+    },
+    {
+      "name": "KedaiMbo: Attach to Browser (Port 9222)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
+    },
+    {
+      "name": "KedaiMbo: Debug Vitest (Current File)",
+      "type": "node",
+      "request": "launch",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": ["run", "${relativeFile}"],
+      "smartStep": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "KedaiMbo: Debug Vitest (All Tests)",
+      "type": "node",
+      "request": "launch",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": ["run"],
+      "smartStep": true,
+      "console": "integratedTerminal"
+    }
+  ]
+}

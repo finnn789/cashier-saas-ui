@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #53613c;
+  --color-primary-hover: #455132;
+  --color-primary-active: #3b462a;
+  --color-primary-container: #6b7a53;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #faffe9;
+  --color-primary-fixed: #d8e9ba;
+  --color-primary-fixed-dim: #bccca0;
+  --color-on-primary-fixed: #131f03;
+  --color-on-primary-fixed-variant: #3e4b29;
+
+  --color-secondary: #655e51;
+  --color-secondary-hover: #544e43;
+  --color-secondary-container: #e9dece;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #696255;
+  --color-secondary-fixed: #ece1d1;
+  --color-secondary-fixed-dim: #cfc5b5;
+  --color-on-secondary-fixed: #201b11;
+  --color-on-secondary-fixed-variant: #4c463a;
+
+  --color-tertiary: #7d5325;
+  --color-tertiary-container: #996b3b;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #fffbff;
+  --color-tertiary-fixed: #ffdcbd;
+  --color-tertiary-fixed-dim: #f4bc84;
+  --color-on-tertiary-fixed: #2c1600;
+  --color-on-tertiary-fixed-variant: #643e11;
+
+  --color-surface: #fbf9f4;
+  --color-surface-card: #ffffff;
+  --color-surface-bright: #fbf9f4;
+  --color-surface-dim: #dbdad5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f3ee;
+  --color-surface-container: #f0eee9;
+  --color-surface-container-high: #eae8e3;
+  --color-surface-container-highest: #e4e2dd;
+  --color-surface-variant: #e4e2dd;
+  --color-on-surface: #1b1c19;
+  --color-on-surface-variant: #655e51;
+
+  --color-outline: #76786d;
+  --color-outline-variant: #c6c8bb;
+  --color-background: #fbf9f4;
+  --color-on-background: #1b1c19;
+  --color-inverse-surface: #30312e;
+  --color-inverse-on-surface: #f2f1ec;
+  --color-inverse-primary: #bccca0;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-sidebar: #f5f3ee;
+  --color-sidebar-foreground: #1b1c19;
+  --color-sidebar-primary: #53613c;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #eae8e3;
+  --color-sidebar-accent-foreground: #1b1c19;
+  --color-sidebar-border: #c6c8bb;
+  --color-sidebar-ring: #53613c;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-space-2xl: 3rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 1.5rem;
+  --spacing-margin-desktop: 2rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-desktop: 1.5rem;
+}
+
+.dark {
+  --color-surface: #181a15;
+  --color-background: #181a15;
+  --color-surface-card: #20221c;
+  --color-surface-container-lowest: #1e201a;
+  --color-surface-container-low: #23261f;
+  --color-surface-container: #2a2d25;
+  --color-surface-container-high: #32362d;
+  --color-surface-container-highest: #3b3f35;
+  --color-on-surface: #f2f1ec;
+  --color-on-surface-variant: #cfc5b5;
+  --color-outline: #55584e;
+  --color-outline-variant: #3b3e35;
+  --color-sidebar: #23261f;
+  --color-sidebar-foreground: #f2f1ec;
+  --color-sidebar-primary: #bccca0;
+  --color-sidebar-primary-foreground: #131f03;
+  --color-sidebar-accent: #32362d;
+  --color-sidebar-accent-foreground: #f2f1ec;
+  --color-sidebar-border: #3b3e35;
+  --color-sidebar-ring: #bccca0;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@keyframes indeterminate-bar {
+  0% {
+    left: -40%;
+    width: 35%;
+  }
+  50% {
+    left: 25%;
+    width: 50%;
+  }
+  100% {
+    left: 105%;
+    width: 35%;
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate-bar 1.5s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+}

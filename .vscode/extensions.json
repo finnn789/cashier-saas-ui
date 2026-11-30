@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-vscode.js-debug",
+    "oxc.oxc-vscode",
+    "bradlc.vscode-tailwindcss",
+    "vitest.explorer"
+  ]
+}

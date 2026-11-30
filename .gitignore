@@ -1,0 +1,60 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# Playwright (MCP & test runner)
+.playwright-mcp/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Build & test output
+coverage/
+*.tsbuildinfo
+
+# Secret & data uji (setup-stitch.ps1 berisi API key)
+/setup-stitch.ps1
+/data_dummy/
+
+# Tooling AI & catatan kerja lokal
+# Awalan "/" = hanya folder root, supaya src/**/reports tidak ikut ter-ignore
+/.claude/settings.local.json
+/.mcp.json
+/.memory/
+/MEMORY.md
+/GEMINI.md
+/prompts/
+/tasks/
+/reports/
+/soal_assets/
+/figCraft-UI/exports/
