@@ -9,7 +9,11 @@
       "destination": "https://cashier-saas-app.duckdns.org/api/v1/:path*"
     },
     {
-      "source": "/((?!api/v1).*)",
+      "source": "/media/:path*",
+      "destination": "https://cashier-saas-app.duckdns.org/media/:path*"
+    },
+    {
+      "source": "/((?!api/v1|media).*)",
       "destination": "/index.html"
     }
   ]

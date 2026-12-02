@@ -4,22 +4,31 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  plugins: [
-    react(),
-    tailwindcss(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
-  server: {
-    proxy: {
-      '/api/v1': {
-        target: loadEnv(mode, process.cwd(), 'VITE_DEV_API_ORIGIN').VITE_DEV_API_ORIGIN || 'http://localhost:8080',
-        changeOrigin: true,
+export default defineConfig(({ mode }) => {
+  const devApiOrigin =
+    loadEnv(mode, process.cwd(), 'VITE_DEV_API_ORIGIN').VITE_DEV_API_ORIGIN || 'http://localhost:8080'
+
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-  },
-}))
+    server: {
+      proxy: {
+        '/api/v1': {
+          target: devApiOrigin,
+          changeOrigin: true,
+        },
+        '/media': {
+          target: devApiOrigin,
+          changeOrigin: true,
+        },
+      },
+    },
+  }
+})
